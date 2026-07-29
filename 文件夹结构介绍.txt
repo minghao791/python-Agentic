@@ -1,0 +1,79 @@
+1. 根目录 fin_competition
+整体项目总文件夹，存放本次金融数仓赛题全部 SQL 资产，VS Code 统一打开这个文件夹管理所有代码。
+2. sql_source 原始源码层
+文件：origin_table.sql
+作用
+存放未修复、原始带乱码的官方建表 SQL，是数据源起点。
+定位：最上游源头
+所有其他 SQL 文件，全部基于这份原始表结构改造而来。
+依赖关系
+无任何上游；下游依赖它做标准化整改，产出 dim.sql/dwd.sql/dws_ads.sql。
+3. sql_dim 维度层（字典层）
+包含 2 个文件：dim.sql、public_view.sql
+① dim.sql
+内容：修复乱码、标准化后的 3 张维度原始建表语句
+dim_product /dim_public/dim_branch
+作用：业务字典基础表，存储产品、码值、营业部静态基础数据
+② public_view.sql（3 张公共维度视图）
+内容：v_dim_product_full /v_dim_public_code/v_dim_org_branch
+作用：对原始 dim 表做封装，自动翻译编码为中文、整合产品一二分类、整合机构上下级；统一全局维度口径。
+整体依赖
+上游：sql_source/origin_table.sql
+下游：customer_wide_table.sql（三张客户宽表强依赖这三张视图做关联翻译）
+4. sql_dwd 明细层
+文件：dwd.sql
+内容：标准化后 dwd 层两张明细表建表语句
+dwd_cust_hold_d（持仓明细）、dwd_cust_tran_d（交易明细）
+作用：存储客户每日每笔产品交易、持仓最细粒度原始明细数据
+依赖
+上游：sql_source 原始脚本
+下游：customer_wide_table.sql 中交易持仓宽表会关联本表
+5. sql_dws_ads 汇总 + 应用层 + 客户主题宽表
+两个文件：dws_ads.sql、customer_wide_table.sql
+① dws_ads.sql
+标准化后建表语句：
+ads_cust_info_d（客户基础日表）、dws_cust_fin_d（资金汇总）、dws_cust_aset_d（资产汇总）
+作用：
+ads：客户画像基础属性数据
+dws：按客户日聚合后的资金、资产汇总指标（已聚合，无明细）
+② customer_wide_table.sql（3 张核心客户宽表）
+三张视图：
+v_ads_cust_base /v_dws_cust_asset_fin/v_dwd_cust_tran_hold
+作用：
+融合 ads/dws/dwd 业务表 + sql_dim 公共维度视图；
+预关联码值、产品、机构，自动生成中文名称；
+统一衍生指标：年龄段、交易盈亏、总转入转出、持仓市值；
+统一清洗、统一小数保留，屏蔽底层多表复杂 JOIN。
+依赖关系
+上游全部：dim 维度视图 + dwd 明细表 + dws/ads 汇总表
+下游：唯一供给方，所有业务查询 sql_query 全部只读取这三张宽表，不再碰底层原始表。
+6. sql_query 业务查询层（待填充 7 个查询文件）
+后续会新建 7 个文件：query_01.sql ~ query_07.sql
+作用
+对应赛题 7 道业务分析问题，面向业务的统计取数 SQL。
+依赖
+仅依赖 customer_wide_table.sql 三张客户宽表，不直接关联 dim/dwd/dws 底层表。
+产出交付对象：团队 A 成员
+A 直接运行这里 SQL 导出 Excel 分析结果。
+7. sql_quality 数据质量校验层（待填充）
+后续新建 check.sql
+作用
+整套数据质检脚本，校验脏数据：
+主键空值、金额负数、维度匹配失败、非法码值、重复记录等；
+比赛加分项，体现数据治理能力。
+依赖
+所有底层 dim/dwd/dws/ads 原始表，全局校验。
+
+
+完整结构
+sql_source原始表（起点）
+        ↓（标准化拆分）
+sql_dim(dim表)、sql_dwd、sql_dws_ads（底层标准建表）
+        ↓（维度封装）
+sql_dim/public_view.sql 公共维度视图
+        ↓（融合多表+衍生指标）
+sql_dws_ads/customer_wide_table.sql 客户宽表
+        ↓（业务统计）
+sql_query 7道业务查询（给A成员出分析数据）
+        并行质检
+sql_quality 数据质量校验脚本
