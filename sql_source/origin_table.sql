@@ -1,3 +1,12 @@
+-- =====================================================
+-- 文件名称：origin_table.sql
+-- 所属层级：sql_source（原始源码层）
+-- 功能描述：官方原始建表SQL，含乱码，未做任何修复
+-- 上游依赖：无
+-- 下游产出：sql_dim/dim.sql, sql_dwd/dwd.sql, sql_dws_ads/dws_ads.sql
+-- 维护人：待填
+-- 最后更新：2026-08-03
+-- =====================================================
 CREATE TABLE dim_product (
     prdt_id character varying(12) ,
     prdt_name character varying(100) ,

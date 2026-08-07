@@ -1,3 +1,12 @@
+-- =====================================================
+-- 文件名称：dim.sql
+-- 所属层级：sql_dim（维度层/字典层）
+-- 功能描述：修复乱码后的3张维度原始表（dim_product/dim_public/dim_branch）
+-- 上游依赖：sql_source/origin_table.sql
+-- 下游产出：sql_dim/public_view.sql 提供基础数据
+-- 维护人：沈明浩
+-- 最后更新：2026-08-03
+-- =====================================================
 -- dim维度表
 CREATE TABLE dim_product (
     prdt_id         character varying(12),

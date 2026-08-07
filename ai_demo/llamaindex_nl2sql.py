@@ -16,9 +16,8 @@ dim_branch(org_id,org_name,up_org_id,up_org_name)
 
 【强制约束】
 1. 禁止硬编码中文文本，编码字段需要关联维度表翻译；
-2. 优先使用项目预构建公共视图；
-3. 输出标准PostgreSQL SQL；
-4. 仅输出纯净SQL，不要markdown代码块、不要任何额外说明文字。
+2. 输出标准PostgreSQL SQL；
+3. 仅输出纯净SQL，不要markdown代码块、不要任何额外说明文字。
 """
 
 prompt_template = PromptTemplate(

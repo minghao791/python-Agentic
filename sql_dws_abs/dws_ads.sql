@@ -1,3 +1,14 @@
+-- =====================================================
+-- 文件名称：dws_ads.sql
+-- 所属层级：sql_dws_ads（汇总+应用层）
+-- 功能描述：客户基础日表+资金/资产日汇总表
+--   表清单：ads_cust_info_d, dws_cust_fin_d, dws_cust_aset_d
+-- 上游依赖：sql_source/origin_table.sql
+-- 下游产出：sql_dws_ads/customer_wide_table.sql
+-- 维护人：待填
+-- 最后更新：2026-08-03
+-- =====================================================
+
 -- ads应用层
 CREATE TABLE ads_cust_info_d (
     data_dt    character varying(8),

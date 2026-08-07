@@ -1,3 +1,14 @@
+-- =====================================================
+-- 文件名称：dwd.sql
+-- 所属层级：sql_dwd（明细层）
+-- 功能描述：2张DWD明细表（持仓明细、交易明细）
+--   表清单：dwd_cust_hold_d, dwd_cust_tran_d
+-- 上游依赖：sql_source/origin_table.sql
+-- 下游产出：sql_dws_ads/customer_wide_table.sql
+-- 维护人：待填
+-- 最后更新：2026-08-03
+-- =====================================================
+
 -- dwd明细层
 CREATE TABLE dwd_cust_hold_d (
     data_dt    character varying(8)  NOT NULL,

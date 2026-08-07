@@ -26,11 +26,10 @@ dws_cust_aset_d(data_dt,pty_id,nm_tot_aset,nm_bal,fc_pur_aset,fc_bal)
 
 【强制开发约束】
 1. 禁止硬编码中文文本，所有编码名称必须关联维度码值表翻译；
-2. 优先使用预构建公共视图：v_dim_product_full、v_dim_public_code、v_dim_org_branch、v_ads_cust_base、v_dws_cust_asset_fin、v_dwd_cust_tran_hold；
-3. 禁止SELECT *，显式书写查询字段；
-4. 金额字段统一保留2位小数；
-5. SQL关键字大写，增加简短业务注释；
-6. 仅输出可直接执行SQL，不要多余闲聊解释文字。
+2. 禁止SELECT *，显式书写查询字段；
+3. 金额字段统一保留2位小数；
+4. SQL关键字大写，增加简短业务注释；
+5. 仅输出可直接执行SQL，不要多余闲聊解释文字。
 """
 
 prompt = PromptTemplate(
